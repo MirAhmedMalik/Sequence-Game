@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sequence — the classic board game. Play against two smart AI bots with full anti-cheating architecture." />
+  <title>Sequence Table — by Mir Ahmed Malik</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Main Menu Overlay -->
+  <div id="main-menu" class="menu-overlay">
+    <div class="menu-content">
+      <h1 class="menu-title">SEQUENCE</h1>
+      <p class="menu-subtitle">A Game by <span class="author-name">Mir Ahmed Malik</span></p>
+      
+      <div class="menu-buttons">
+        <div class="menu-options" id="bot-count-selector">
+          <label class="option-label">Opponents:</label>
+          <label><input type="radio" name="bots" value="1"> 1 Bot</label>
+          <label><input type="radio" name="bots" value="2" checked> 2 Bots</label>
+          <label><input type="radio" name="bots" value="3"> 3 Bots</label>
+        </div>
+        <button class="btn-menu" id="btn-play">Play Game</button>
+        <button class="btn-menu" id="btn-rules">How to Play</button>
+      </div>
+
+      <div id="rules-text" class="hidden rules-box">
+        <h3>Rules Overview</h3>
+        <p>• Connect 5 chips in a row to form a Sequence.</p>
+        <p>• Two-Eyed Jacks are Wild.</p>
+        <p>• One-Eyed Jacks remove an opponent's chip.</p>
+        <p>• Corners are FREE wild spaces.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="game-header">
+    <h1>Sequence</h1>
+    <p class="subtitle">by <span class="author-name-small">Mir Ahmed Malik</span></p>
+  </header>
+
+  <!-- Main layout -->
+  <div class="game-container">
+
+    <!-- Sidebar: info panels -->
+    <aside class="sidebar">
+
+      <!-- Turn -->
+      <div class="panel">
+        <div class="panel-title">Current Turn</div>
+        <div id="turn-info"></div>
+      </div>
+
+      <!-- Draw pile -->
+      <div class="panel">
+        <div class="panel-title">Draw Pile</div>
+        <div class="draw-pile-info">
+          <span class="icon">🃏</span>
+          <span><span id="draw-count">0</span> cards left</span>
+        </div>
+      </div>
+
+      <!-- Scores -->
+      <div class="panel">
+        <div class="panel-title">Sequences</div>
+        <div id="scores"></div>
+      </div>
+
+      <!-- Log -->
+      <div class="panel log-panel">
+        <div class="panel-title">Game Log</div>
+        <div id="game-log"></div>
+      </div>
+
+      <!-- New game -->
+      <button class="btn-new-game" onclick="window.SequenceUI.resetGame()">New Game</button>
+
+    </aside>
+
+    <!-- Board -->
+    <main>
+      <div id="board"></div>
+    </main>
+
+  </div>
+
+  <!-- Hand -->
+  <section class="hand-panel panel">
+    <div class="panel-title">Your Hand</div>
+    <div id="hand-cards" class="hand-cards"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="game-footer">
+    Developed & Designed with perfection by <span class="author-name-footer">Mir Ahmed Malik</span>
+  </footer>
+
+  <!-- JS: load in dependency order -->
+  <script src="js/board.js"></script>
+  <script src="js/deck.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    // Boot the game once all scripts are loaded
+    window.addEventListener("DOMContentLoaded", () => {
+      // Don't init game immediately, wait for user to click play
+      const mainMenu = document.getElementById("main-menu");
+      
+      document.getElementById("btn-play").addEventListener("click", () => {
+        window.SequenceUI.SFX.init(); // Init audio context strictly on user interaction
+        window.SequenceUI.SFX.chip();
+        mainMenu.classList.add("hidden");
+        window.SequenceUI.initGame();
+      });
+
+      document.getElementById("btn-rules").addEventListener("click", () => {
+        const rules = document.getElementById("rules-text");
+        rules.classList.toggle("hidden");
+      });
+    });
+  </script>
+
+  <!-- Win Screen Modal -->
+  <div id="win-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <h2 id="win-title">Winner!</h2>
+      <button class="btn-new-game" onclick="window.SequenceUI.resetGame()">Play Again</button>
+    </div>
+  </div>
+
+</body>
+</html>
