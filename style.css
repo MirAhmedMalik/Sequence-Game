@@ -655,12 +655,69 @@ body {
 }
 
 @media (max-width: 500px) {
-  .hand-card {
-    width: 60px;
-    height: 85px;
-    font-size: 0.9rem;
+  .game-container { padding: 0 5px 15px; gap: 10px; }
+  
+  #board {
+    gap: 2px;
+    padding: 3px;
+    border-width: 4px;
+    width: min(460px, calc(100vw - 12px));
+  }
+  .card-corner {
+    font-size: 0.5rem;
+    line-height: 1;
+    transform: scale(0.9);
+    top: 1px; left: 1px;
+  }
+  .card-center {
+    font-size: 1rem;
+  }
+  .cell-free .card-center {
+    font-size: 1.4rem;
+  }
+  .chip-dot {
+    font-size: 1.1rem;
+  }
+  
+  .hand-panel {
+    padding: 8px;
+    margin-top: -6px;
+    max-width: calc(100vw - 16px);
   }
   .hand-cards {
-    gap: 6px;
+    gap: 4px;
+  }
+  .hand-card {
+    width: 48px;
+    height: 70px;
+    border-radius: 4px;
+  }
+  .hand-card .card-center {
+    font-size: 2rem;
+  }
+  .hand-card .card-corner {
+    font-size: 0.75rem;
+    top: 2px; left: 4px;
+  }
+
+  .game-header { margin-bottom: 12px; }
+  .game-header h1 { font-size: 2rem; letter-spacing: 1px; }
+
+  .sidebar { width: 100%; gap: 6px; padding: 0 5px; }
+  .sidebar .panel { min-width: 45%; padding: 12px; }
+  
+  .menu-content { 
+    padding: 24px;
+    width: 90%;
+  }
+  .menu-title { font-size: 2.4rem; letter-spacing: 2px; }
+  .menu-subtitle { font-size: 1rem; margin-bottom: 24px; }
+  .author-name { font-size: 1.1rem; }
+  .btn-menu { width: 100%; font-size: 1rem; padding: 12px; }
+  .menu-options { 
+    flex-wrap: wrap; 
+    padding: 10px; 
+    font-size: 0.85rem; 
   }
 }
+
